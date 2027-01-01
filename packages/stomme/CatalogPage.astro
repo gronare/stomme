@@ -1,4 +1,5 @@
 ---
+import ContactShield from './src/ContactShield.astro';
 import Cover from './src/Cover.astro';
 import { render } from 'astro:content';
 import { withTrailingSlash } from './src/href';
@@ -24,7 +25,7 @@ const { Content } = await render(entry);
 const PLACE = '/images/placeholders/service.svg';
 const backLabel = site?.strings?.listingBack ?? listing?.label;
 ---
-<section data-stomme-page="listing" data-stomme-entry={entry.id} class="section">
+<ContactShield><section data-stomme-page="listing" data-stomme-entry={entry.id} class="section">
   {listing?.route && backLabel && <a href={withTrailingSlash(listing.route)} class="mono catalog-back">← {backLabel}</a>}
   <div class:list={['catalog-detail', { 'catalog-detail--solo': gallery.length === 0 }]}>
     {gallery.length > 0 && (
@@ -56,4 +57,4 @@ const backLabel = site?.strings?.listingBack ?? listing?.label;
   <div class="catalog-body section--read flow">
     <Content />
   </div>
-</section>
+</section></ContactShield>

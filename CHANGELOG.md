@@ -30,6 +30,11 @@ frontmatter means disabled/not shown (see `src/kit.ts`).
 - A Cloudflare build of a site whose address is its own domain writes `workers_dev: false` and
   `preview_urls: false` into `dist/server/wrangler.json`, so a deploy turns its `*.workers.dev`
   address off. A site on a `.workers.dev` or `.pages.dev` address keeps answering there.
+- `protectContact` covers every `mailto:` and `tel:` link a page renders, not only the contact
+  card, footer and find-us block: buttons, Markdown links, team cards, the header and footer menus,
+  and the service, post, catalog and thank-you pages. Only the address in a label is masked, and the
+  home page's JSON-LD leaves the phone and email out. It is still off by default, and a site without
+  it renders the same HTML apart from the page script's hashed file name.
 
 ## 0.2.2 — 2026-10-30
 

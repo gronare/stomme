@@ -80,6 +80,7 @@
     "test:locale-urls": "node test/smoke-locale-urls.mjs",
     "test:trailing-slash": "node test/smoke-trailing-slash.mjs",
     "test:map-proxy": "node test/smoke-map-proxy.mjs",
+    "test:protect-build": "node test/smoke-protect.mjs",
     "test:docs-build": "node test/smoke-docs.mjs",
     "test:dev-preview": "node test/smoke-dev-preview.mjs",
     "test:preview-command": "node test/smoke-preview-command.mjs",

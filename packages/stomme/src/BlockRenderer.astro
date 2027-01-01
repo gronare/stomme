@@ -1,4 +1,5 @@
 ---
+import ContactShield from './ContactShield.astro';
 import Hero from '../blocks/Hero.astro';
 import CoverHero from '../blocks/CoverHero.astro';
 import PageHeader from '../blocks/PageHeader.astro';
@@ -151,7 +152,7 @@ for (const block of withAnchors) {
   else rows.push({ ratio: null, items: [block] });
 }
 ---
-{crumbs.length > 0 && <Breadcrumbs crumbs={crumbs} label={site.strings.breadcrumbLabel} siteUrl={Astro.site?.href ?? config?.url} />}{
+<ContactShield>{crumbs.length > 0 && <Breadcrumbs crumbs={crumbs} label={site.strings.breadcrumbLabel} siteUrl={Astro.site?.href ?? config?.url} />}{
   rows.map((row) => {
     const painted = row.items.map((block) => {
       const Component = reg[block.type];
@@ -173,4 +174,4 @@ for (const block of withAnchors) {
     });
     return row.ratio ? <div class={`block-pair block-pair--${row.ratio}`}>{painted}</div> : painted;
   })
-}
+}</ContactShield>

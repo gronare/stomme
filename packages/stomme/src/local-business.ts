@@ -2,6 +2,7 @@ export interface ContactData {
   phone?: string;
   phoneE164?: string;
   email?: string;
+  protectContact?: boolean;
   address?: {
     street?: string;
     postcode?: string;
@@ -30,8 +31,9 @@ export function localBusinessJsonLd(input: LocalBusinessInput): Record<string, u
   const contact = input.contact ?? {};
   const a = contact.address ?? {};
   const name = text(input.name);
-  const telephone = text(contact.phoneE164) || text(contact.phone);
-  const email = text(contact.email);
+  const hidden = contact.protectContact === true;
+  const telephone = hidden ? '' : text(contact.phoneE164) || text(contact.phone);
+  const email = hidden ? '' : text(contact.email);
   const taxID = text(contact.orgNr);
   const foundingDate = text(contact.founded);
   const address = {

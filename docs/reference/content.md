@@ -47,7 +47,7 @@ A page's address is its file name, nested under its `parent`: a page with `paren
 |---|---|
 | `phone`, `phoneE164` | the phone as shown, and as dialled |
 | `email` | also the built-in handler's recipient when `CONTACT_TO` is unset |
-| `protectContact` | `true` keeps the phone and email in the direct-contact card out of the plain HTML until JavaScript reveals them |
+| `protectContact` | `true` keeps phone numbers and email addresses out of the plain HTML until JavaScript reveals them: the site's own, and every `mailto:` and `tel:` link in the header, footer, blocks, Markdown and the service, post and catalog pages. The home page's JSON-LD leaves them out too. An address written as plain text outside a link stays readable |
 | `address` | `street`, `postcode`, `city`, `country`, `lat`, `lng` |
 | `hours`, `hoursNote` | `{ days, hours }` rows and a note |
 | `holidayHours` | `{ when, note }` rows |

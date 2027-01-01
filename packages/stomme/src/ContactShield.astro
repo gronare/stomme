@@ -1,0 +1,14 @@
+---
+// Wraps rendered markup and, when the site hides its contact details, encodes every mailto: and tel: link in it (src/protect.ts). Off must stay a bare slot, so an unprotected site's HTML never takes the round trip.
+import { getEntry } from 'astro:content';
+import { site } from '@stomme/config';
+import { resolveSite } from './config';
+import { protectLinks } from './protect';
+interface Props {
+  on?: boolean;
+  literals?: string[];
+}
+const { on = !!((await getEntry('contact', 'contact')?.catch(() => null))?.data as { protectContact?: boolean } | undefined)?.protectContact, literals } = Astro.props;
+const html = on ? protectLinks((await Astro.slots.render('default')) ?? '', resolveSite(site).strings.contact.reveal, literals) : '';
+---
+{on ? <Fragment set:html={html} /> : <slot />}

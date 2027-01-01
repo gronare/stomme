@@ -517,16 +517,24 @@ const contact = (await getEntry('contact', 'contact')?.catch(() => null))?.data 
 
 export const REVEAL = `
 (function () {
-  function dec(s) { return s ? atob(s).split('').reverse().join('') : ''; }
-  document.querySelectorAll('a.js-contact').forEach(function (a) {
-    var t = dec(a.getAttribute('data-t'));
-    if (t) a.setAttribute('href', a.getAttribute('data-k') + ':' + t);
-    var slot = a.querySelector('.js-contact-val');
-    var d = dec(a.getAttribute('data-d'));
-    if (slot && d) slot.textContent = d;
-    a.classList.remove('js-contact');
-    a.removeAttribute('data-t'); a.removeAttribute('data-d'); a.removeAttribute('data-k');
-  });
+  function dec(s) { return s ? Array.from(new TextDecoder().decode(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)))).reverse().join('') : ''; }
+  function reveal() {
+    document.querySelectorAll('a.js-contact').forEach(function (a) {
+      a.setAttribute('href', a.getAttribute('data-k') + ':' + dec(a.getAttribute('data-t')));
+      a.querySelectorAll('.js-contact-val').forEach(function (v) { v.textContent = dec(v.getAttribute('data-d')); v.removeAttribute('data-d'); });
+      if (a.hasAttribute('data-r')) a.removeAttribute('aria-label');
+      Array.from(a.attributes).forEach(function (at) {
+        if (at.name.indexOf('data-c-') !== 0) return;
+        a.setAttribute(at.name.slice(7), dec(at.value)); a.removeAttribute(at.name);
+      });
+      a.classList.remove('js-contact');
+      ['data-t', 'data-k', 'data-r'].forEach(function (n) { a.removeAttribute(n); });
+    });
+  }
+  reveal();
+  // A client-side navigation and the CMS preview's morph both bring in masked links without running this script again.
+  document.addEventListener('astro:page-load', reveal);
+  document.addEventListener('stomme:preview-morph', reveal);
 })();
 `;
 

@@ -78,6 +78,11 @@ eq(halfGeo.address, { '@type': 'PostalAddress', addressLocality: 'Trysil' }, 'th
 check(phoneOnly.address === undefined, 'no address fields leaves the whole address out');
 check(phoneOnly.areaServed === undefined, 'an empty towns collection leaves areaServed out');
 
+const hiddenContact = { phone: '070-1', phoneE164: '+46701', email: 'a@b.se', protectContact: true };
+eq(localBusinessJsonLd({ name: 'X', contact: hiddenContact }), null, 'a hidden phone is no reason to emit a business');
+const hiddenWithPlace = localBusinessJsonLd({ name: 'X', contact: { ...hiddenContact, address: { city: 'Trysil' } } });
+check(hiddenWithPlace.address && !('telephone' in hiddenWithPlace) && !('email' in hiddenWithPlace), 'a protected contact keeps its address and leaves the phone and e-mail out');
+
 const failed = results.filter((ok) => !ok).length;
 console.log(`\n${results.length - failed}/${results.length} local-business checks passed`);
 if (failed) { console.error('\n✗ local-business unit tests FAILED'); process.exit(1); }

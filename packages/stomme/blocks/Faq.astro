@@ -4,7 +4,6 @@ import Icon from '../src/Icon.astro';
 import { resolveButton } from '../src/href';
 import { resolveLocales, splitLocalePath, defaultLocaleEntries, pickLocaleEntry } from '../src/i18n';
 import { site } from '@stomme/config';
-import ContactLink from '../src/ContactLink.astro';
 
 interface Props {
   layout?: { variant?: 'list' | 'accordion' | 'cards' | 'split' };
@@ -40,7 +39,6 @@ const emailFallback = contact.email ? `mailto:${contact.email}` : '/';
 const asideBtn = resolveButton(asideCta, asideCtaLabel, asideHref ?? asideCtaHref, emailFallback);
 const aLabel = asideBtn?.label;
 const aHref = asideBtn?.href ?? emailFallback;
-const protectAside = !!contact.protectContact && !!contact.email && aHref === emailFallback;
 const hasAside = !!(asideHeading || asideBody || aLabel);
 const n = (i: number) => String(i + 1).padStart(2, '0');
 ---
@@ -63,9 +61,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
           <span class="ico-badge"><Icon name="headset" /></span>
           {asideHeading && <h3 class="faq-aside__h">{asideHeading}</h3>}
           {asideBody && <p class="faq-aside__body">{asideBody}</p>}
-          {aLabel && <p style="margin-top:1.25rem;margin-bottom:0">{protectAside
-            ? <ContactLink kind="mailto" class="btn" target={contact.email} label={aLabel} protect={true} />
-            : <a href={aHref} class="btn">{aLabel}</a>}</p>}
+          {aLabel && <p style="margin-top:1.25rem;margin-bottom:0"><a href={aHref} class="btn">{aLabel}</a></p>}
         </aside>
       )}
     </div>
@@ -90,9 +86,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
           <span class="ico-badge"><Icon name="headset" /></span>
           {asideHeading && <h3 class="faq-aside__h">{asideHeading}</h3>}
           {asideBody && <p class="faq-aside__body">{asideBody}</p>}
-          {aLabel && <p style="margin-top:1.25rem;margin-bottom:0">{protectAside
-            ? <ContactLink kind="mailto" class="btn" target={contact.email} label={aLabel} protect={true} />
-            : <a href={aHref} class="btn">{aLabel}</a>}</p>}
+          {aLabel && <p style="margin-top:1.25rem;margin-bottom:0"><a href={aHref} class="btn">{aLabel}</a></p>}
         </aside>
       )}
     </div>

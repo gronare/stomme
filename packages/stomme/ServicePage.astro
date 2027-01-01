@@ -1,4 +1,5 @@
 ---
+import ContactShield from './src/ContactShield.astro';
 import Cover from './src/Cover.astro';
 // @stomme/renderer resolves to the site's own BlockRenderer when it has one, so a service's blocks get the site's custom blocks — importing the engine renderer directly loses them.
 import BlockRenderer from '@stomme/renderer';
@@ -28,7 +29,7 @@ const hdCta = hero ? resolveLink(hero.cta?.link ?? hero.ctaHref, contact) : cont
 const hdCtaLabel = hero ? (hero.cta?.label || hero.ctaLabel || t.cta) : t.cta;
 const hdBtn2 = hero ? resolveButton(hero.cta2, hero.cta2Label, hero.cta2Href) : null;
 ---
-{hero && (
+<ContactShield>{hero && (
 <section data-stomme-page="service" data-stomme-entry={service?.id} class="section service-hd">
   <div class:list={['service-hd__grid', { 'has-media': !!hdImage }]}>
     <div>
@@ -86,7 +87,7 @@ const hdBtn2 = hero ? resolveButton(hero.cta2, hero.cta2Label, hero.cta2Href) : 
       <a href={contact} class="btn">{t.cta}</a>
     </div>
   </section>
-)}
+)}</ContactShield>
 
 <style>
   .service-hd { padding-bottom: 1.5rem; }
